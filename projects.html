@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>作品与项目 — 林深笔记本 LINSHEN'S LOG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="blog-nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">林</span>
+        <div class="brand-text"><strong>林深笔记本</strong><small>LINSHEN'S LOG</small></div>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="archive.html">文章归档</a>
+        <a href="projects.html" class="active">作品与项目</a>
+        <a href="about.html">关于我</a>
+        <button id="themeToggle" class="theme-btn" type="button" title="切换主题">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="page-head">
+      <h1>🛠️ 作品与实验项目</h1>
+      <p>业余时间折腾的开源静态模板、自动化脚本与个人效率小工具，全部坚持轻量、免费与零臃肿原则。</p>
+    </div>
+
+    <section class="grid-2">
+      <article class="proj-card">
+        <div><span class="cat-pill">开源模板 · HTML/CSS/JS</span></div>
+        <h3>林深笔记本静态博客模板</h3>
+        <p>你当前正在浏览的这套零依赖 GitHub Pages 个人博客：内置亮/暗双主题切换、文章目录自动生成、阅读进度条与纯前端全文检索。</p>
+        <a href="post.html?id=github-pages-static-migration" style="font-weight:700;">阅读设计复盘 →</a>
+      </article>
+
+      <article class="proj-card">
+        <div><span class="cat-pill">自动化 · n8n / Node.js</span></div>
+        <h3>AI 资讯日报自动汇总流</h3>
+        <p>基于 n8n + RSS + DeepSeek 搭建的每日清晨科技精选推送脚本，自动过滤重复通稿并生成 5 分钟可读摘要存入 Obsidian。</p>
+        <a href="post.html?id=zero-anxiety-ai-workflow" style="font-weight:700;">查看工作流拆解 →</a>
+      </article>
+
+      <article class="proj-card">
+        <div><span class="cat-pill">边缘计算 · Cloudflare Workers</span></div>
+        <h3>零依赖单文件边缘工具站引擎</h3>
+        <p>将路由、样式、JSON API 与站点地图压缩进单个 ESM `worker.js`，免费托管在全球 300+ 节点，响应延迟低于 20ms。</p>
+        <a href="post.html?id=cloudflare-for-non-programmers" style="font-weight:700;">阅读上手笔记 →</a>
+      </article>
+
+      <article class="proj-card">
+        <div><span class="cat-pill">知识管理 · Obsidian + RAG</span></div>
+        <h3>零幻觉个人文献检索箱</h3>
+        <p>结合 Zotero、NotebookLM 与本地 Markdown 双链构建的个人研究环境，保证每篇长文的数据与论点均可一键回溯原文。</p>
+        <a href="post.html?id=zero-hallucination-knowledge-base" style="font-weight:700;">了解搭建细节 →</a>
+      </article>
+
+      <article class="proj-card">
+        <div><span class="cat-pill">本地 AI · Ollama / ComfyUI</span></div>
+        <h3>混合算力省钱调度脚本</h3>
+        <p>日常写作调用本地 Ollama 量化模型，重度生图与视频渲染自动对接云端按小时 GPU 镜像，把年度算力账单压缩 85%。</p>
+        <a href="post.html?id=local-llm-and-cloud-gpu" style="font-weight:700;">查看算力账本 →</a>
+      </article>
+
+      <article class="proj-card">
+        <div><span class="cat-pill">生活实验 · 极简主义</span></div>
+        <h3>桌面好物与护眼作息清单</h3>
+        <p>持续迭代三年的程序员/创作者健康桌面清单与 20-20-20 护眼恢复实践记录。</p>
+        <a href="post.html?id=desktop-gear-2026" style="font-weight:700;">查看 12 件好物 →</a>
+      </article>
+    </section>
+  </main>
+
+  <footer class="blog-footer">
+    <p><a href="index.html">首页</a> · <a href="archive.html">文章归档</a> · <a href="projects.html">作品与项目</a> · <a href="about.html">关于我</a></p>
+    <p>© 2026 林深笔记本 LINSHEN'S LOG · Hosted on GitHub Pages</p>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      if (localStorage.getItem('blog-theme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        btn.textContent = '☀️';
+      }
+      btn.addEventListener('click', function () {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (dark) document.documentElement.removeAttribute('data-theme');
+        else document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('blog-theme', dark ? 'light' : 'dark');
+        btn.textContent = dark ? '🌙' : '☀️';
+      });
+    })();
+  </script>
+</body>
+</html>

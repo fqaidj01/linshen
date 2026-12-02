@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文章归档 — 林深笔记本 LINSHEN'S LOG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="blog-nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">林</span>
+        <div class="brand-text"><strong>林深笔记本</strong><small>LINSHEN'S LOG</small></div>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="archive.html" class="active">文章归档</a>
+        <a href="projects.html">作品与项目</a>
+        <a href="about.html">关于我</a>
+        <button id="themeToggle" class="theme-btn" type="button" title="切换主题">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="page-head">
+      <h1>📚 文章时间线归档</h1>
+      <p id="archSummary">按年份与时间顺序记录每一篇公开笔记与随笔。</p>
+    </div>
+    <div id="archiveRoot"></div>
+  </main>
+
+  <footer class="blog-footer">
+    <p><a href="index.html">首页</a> · <a href="archive.html">文章归档</a> · <a href="projects.html">作品与项目</a> · <a href="about.html">关于我</a></p>
+    <p>© 2026 林深笔记本 LINSHEN'S LOG · Hosted on GitHub Pages</p>
+  </footer>
+
+  <script src="blog-data.js"></script>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      if (localStorage.getItem('blog-theme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        btn.textContent = '☀️';
+      }
+      btn.addEventListener('click', function () {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        document.documentElement.toggleAttribute('data-theme', !dark);
+        if (!dark) document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('blog-theme', dark ? 'light' : 'dark');
+        btn.textContent = dark ? '🌙' : '☀️';
+      });
+
+      var posts = window.BLOG_POSTS || [];
+      document.getElementById('archSummary').textContent = '共收录 ' + posts.length + ' 篇原创文章，按发布时间倒序排列。';
+      var byYear = {};
+      posts.forEach(function (p) {
+        var y = p.date.slice(0, 4);
+        (byYear[y] = byYear[y] || []).push(p);
+      });
+      var root = document.getElementById('archiveRoot');
+      root.innerHTML = Object.keys(byYear).sort().reverse().map(function (y) {
+        return '<div class="archive-year">' + y + '</div>' +
+          byYear[y].map(function (p) {
+            return '<div class="archive-item">' +
+              '<div><span class="cat-pill" style="margin-right:8px;">' + p.cat + '</span><a href="post.html?id=' + p.id + '">' + p.title + '</a></div>' +
+              '<span class="archive-date">' + p.date + '</span>' +
+            '</div>';
+          }).join('');
+      }).join('');
+    })();
+  </script>
+</body>
+</html>

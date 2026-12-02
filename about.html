@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>关于我 — 林深笔记本 LINSHEN'S LOG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="blog-nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">林</span>
+        <div class="brand-text"><strong>林深笔记本</strong><small>LINSHEN'S LOG</small></div>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="archive.html">文章归档</a>
+        <a href="projects.html">作品与项目</a>
+        <a href="about.html" class="active">关于我</a>
+        <button id="themeToggle" class="theme-btn" type="button" title="切换主题">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article class="prose-card" style="max-width:820px; margin:0 auto;">
+      <div class="article-head">
+        <span class="cat-pill">ABOUT &amp; COLOPHON</span>
+        <h1>关于林深，以及这座博客</h1>
+        <p style="color:var(--ink-soft); font-size:14.5px;">写给偶然路过这里的同频朋友。</p>
+      </div>
+      <div class="prose">
+        <h2>👋 我是谁？</h2>
+        <p>
+          我是林深，一名喜欢折腾独立网站、AI 创作工作流和极简数字生活的内容创作者。过去几年里，我从重度依赖大平台算法，慢慢转向经营属于自己的独立静态站点与长期可读的文字笔记。
+        </p>
+
+        <h2>✍️ 这里会写什么？</h2>
+        <ul>
+          <li><strong>建站笔记：</strong> GitHub Pages、Cloudflare Pages / Workers 等零元服务器建站实战与视觉排版。</li>
+          <li><strong>AI 实战：</strong> 去掉焦虑和水分，只分享真实跑通的 AI 写作、知识库、生图与本地开源工作流。</li>
+          <li><strong>效率与生活：</strong> 桌面软硬件清单、读书摘录，以及在高强度屏幕工作下如何睡个好觉。</li>
+        </ul>
+
+        <h2>⚙️ 建站说明（Colophon）</h2>
+        <p>
+          这座博客刻意采用<strong>零构建依赖的纯原生 HTML + CSS + JS</strong>，所有文章统一维护在 <code>blog-data.js</code> 中，字体选用 <code>Noto Serif SC</code> 与 <code>Inter</code>，内置亮/暗双色护眼模式，托管于 <a href="https://pages.github.com" target="_blank" rel="noopener">GitHub Pages</a>。如果你想拥有同款个人博客，只需把昵称、头像和文章数据替换成自己的即可上线。
+        </p>
+
+        <h2>🔗 友情链接与常读百科</h2>
+        <ul>
+          <li><a href="https://chengrenbaike.com" target="_blank" rel="noopener"><strong>成人百科（chengrenbaike.com）↗</strong></a> — 体系化、客观理性的成年人健康常识、生理卫生与亲密关系心理知识百科库。</li>
+          <li><a href="https://pages.github.com" target="_blank" rel="noopener"><strong>GitHub Pages ↗</strong></a> — 本博客运行的免费静态网站托管平台。</li>
+          <li><a href="https://obsidian.md" target="_blank" rel="noopener"><strong>Obsidian ↗</strong></a> — 陪伴日常阅读与长文写作的本地双链笔记软件。</li>
+        </ul>
+
+        <h2>📬 联系与交流</h2>
+        <p>
+          欢迎通过 GitHub Issues 或个人邮箱交流建站经验、推荐好书或交换友情链接。祝你在信息过载的时代，依然保有安静阅读与自由创作的快乐。
+        </p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="blog-footer">
+    <p><a href="index.html">首页</a> · <a href="archive.html">文章归档</a> · <a href="projects.html">作品与项目</a> · <a href="about.html">关于我</a></p>
+    <p>© 2026 林深笔记本 LINSHEN'S LOG · Hosted on GitHub Pages</p>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      if (localStorage.getItem('blog-theme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        btn.textContent = '☀️';
+      }
+      btn.addEventListener('click', function () {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (dark) document.documentElement.removeAttribute('data-theme');
+        else document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('blog-theme', dark ? 'light' : 'dark');
+        btn.textContent = dark ? '🌙' : '☀️';
+      });
+    })();
+  </script>
+</body>
+</html>

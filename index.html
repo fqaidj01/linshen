@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>林深笔记本 · LINSHEN'S LOG — 独立开发、AI 实战与慢阅读个人博客</title>
+  <meta name="description" content="林深笔记本是一个基于 GitHub Pages 的纯静态极简个人博客，记录独立开发、AI 创作工作流、零成本建站笔记、效率工具与慢生活随笔。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="blog-nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">林</span>
+        <div class="brand-text">
+          <strong>林深笔记本</strong>
+          <small>LINSHEN'S LOG</small>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="index.html" class="active">首页</a>
+        <a href="archive.html">文章归档</a>
+        <a href="projects.html">作品与项目</a>
+        <a href="about.html">关于我</a>
+        <button id="themeToggle" class="theme-btn" type="button" title="切换亮色 / 暗色主题" aria-label="切换主题">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- 博主自我介绍 Hero -->
+    <section class="author-hero">
+      <div>
+        <div class="status-pill"><span class="status-dot"></span> 正在折腾：纯静态博客美学 &amp; 本地 AI 工作流</div>
+        <h1>你好，我是林深。<br>在这里写下关于 <span>代码、AI 与慢生活</span> 的笔记。</h1>
+        <p>
+          独立创作者 / 静态站爱好者。我不追求追热点的快餐推文，更喜欢把踩过的坑、跑通的 AI 流水线、零元服务器建站经验，以及读过的好书整理成长文，安静地存放在这座基于 GitHub Pages 的数字笔记本里。
+        </p>
+        <div class="hero-actions">
+          <a href="#articles" class="btn btn-primary">阅读全部文章 →</a>
+          <a href="projects.html" class="btn btn-ghost">浏览我的项目</a>
+          <a href="about.html" class="btn btn-ghost">认识博主</a>
+        </div>
+      </div>
+
+      <aside class="author-card-side">
+        <svg class="avatar-svg" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <circle cx="40" cy="40" r="38" fill="#FAEDE7" stroke="#C25E35" stroke-width="2.5"/>
+          <circle cx="40" cy="31" r="13" fill="#2A2724"/>
+          <path d="M18 65C22 51 58 51 62 65" fill="#3F6A52"/>
+          <circle cx="35.5" cy="30" r="1.6" fill="#FAF9F6"/>
+          <circle cx="44.5" cy="30" r="1.6" fill="#FAF9F6"/>
+          <path d="M36 36Q40 39 44 36" stroke="#FAF9F6" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <strong>林深 / Linshen</strong>
+        <div class="role">Indie Maker · Essayist · 杭州</div>
+        <div class="mini-stats">
+          <div><strong id="statPosts">8</strong><span>原创长文</span></div>
+          <div><strong>6</strong><span>个人项目</span></div>
+          <div><strong>2026</strong><span>持续更新</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 双栏主体：左侧文章流 + 右侧个人侧边栏 -->
+    <div class="main-layout">
+      <div>
+        <!-- 置顶精选长文 -->
+        <section id="featuredSlot"></section>
+
+        <!-- 搜索与分类筛选 -->
+        <section id="articles" class="filter-bar">
+          <input id="blogSearch" class="search-input" type="search" placeholder="搜索文章标题、关键词或标签（如 GitHub、Cloudflare、Obsidian、AI工作流）...">
+          <div class="tag-bar" id="catBar">
+            <button class="tag-btn active" data-cat="all" type="button">全部文章</button>
+            <button class="tag-btn" data-cat="建站笔记" type="button">建站笔记</button>
+            <button class="tag-btn" data-cat="AI实战" type="button">AI实战</button>
+            <button class="tag-btn" data-cat="效率工具" type="button">效率工具</button>
+            <button class="tag-btn" data-cat="读书随笔" type="button">读书随笔</button>
+            <button class="tag-btn" data-cat="生活思考" type="button">生活思考</button>
+          </div>
+        </section>
+
+        <!-- 文章列表 -->
+        <section class="post-list" id="postList"></section>
+
+        <div id="emptyHint" style="display:none; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:32px; text-align:center;">
+          <p style="color:var(--ink-soft); margin-bottom:12px;">暂未找到匹配的文章，试试更换关键词或查看全部文章。</p>
+          <button id="resetSearch" class="btn btn-primary" type="button">重置筛选</button>
+        </div>
+      </div>
+
+      <!-- 右侧个人博客侧边栏 -->
+      <aside class="sidebar">
+        <div class="side-box">
+          <h3>☕ 此刻 · NOW</h3>
+          <ul class="now-list">
+            <li><strong>正在写：</strong>纯静态多页个人站与 AI 知识库系列笔记</li>
+            <li><strong>正在读：</strong>《黑客与画家》重读 &amp; 《卡片笔记写作法》</li>
+            <li><strong>正在用：</strong>Cursor + Obsidian + GitHub Pages + Cloudflare</li>
+            <li><strong>最近习惯：</strong>每天晚饭后无手机快走 35 分钟</li>
+          </ul>
+        </div>
+
+        <div class="side-box">
+          <h3>🏷️ 热门标签</h3>
+          <div class="tag-cloud" id="tagCloud"></div>
+        </div>
+
+        <div class="side-box">
+          <h3>🔖 常逛的宝藏站点</h3>
+          <ul class="link-list">
+            <li><a href="https://chengrenbaike.com" target="_blank" rel="noopener"><span>成人百科 · 科学健康知识库</span><span>↗</span></a></li>
+            <li><a href="https://pages.github.com" target="_blank" rel="noopener"><span>GitHub Pages</span><span>↗</span></a></li>
+            <li><a href="https://obsidian.md" target="_blank" rel="noopener"><span>Obsidian 双链笔记</span><span>↗</span></a></li>
+            <li><a href="https://notebooklm.google.com" target="_blank" rel="noopener"><span>Google NotebookLM</span><span>↗</span></a></li>
+            <li><a href="https://workers.cloudflare.com" target="_blank" rel="noopener"><span>Cloudflare Workers</span><span>↗</span></a></li>
+            <li><a href="https://raindrop.io" target="_blank" rel="noopener"><span>Raindrop.io 云书签</span><span>↗</span></a></li>
+          </ul>
+        </div>
+
+        <div class="side-box">
+          <h3>📮 关于本博客</h3>
+          <p style="font-size:13px; color:var(--ink-soft); margin-bottom:12px;">
+            纯原生 HTML + CSS + JS 编写，无广告、无追踪、支持一键切换暗黑护眼模式，托管于 GitHub Pages。
+          </p>
+          <a href="archive.html" class="btn btn-ghost" style="width:100%; justify-content:center;">按时间线浏览归档 →</a>
+        </div>
+      </aside>
+    </div>
+
+  </main>
+
+  <footer class="blog-footer">
+    <p>
+      <a href="index.html">首页</a> ·
+      <a href="archive.html">文章归档</a> ·
+      <a href="projects.html">作品与项目</a> ·
+      <a href="about.html">关于我</a> ·
+      <a href="https://chengrenbaike.com" target="_blank" rel="noopener">成人百科</a> ·
+      <a href="sitemap.xml">Sitemap</a>
+    </p>
+    <p>© 2026 林深笔记本 LINSHEN'S LOG · 纯静态个人博客 · Hosted on GitHub Pages</p>
+  </footer>
+
+  <script src="blog-data.js"></script>
+  <script>
+    // 亮暗双主题切换
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      var saved = localStorage.getItem('blog-theme');
+      if (saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        btn.textContent = '☀️';
+      }
+      btn.addEventListener('click', function () {
+        var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          document.documentElement.removeAttribute('data-theme');
+          localStorage.setItem('blog-theme', 'light');
+          btn.textContent = '🌙';
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          localStorage.setItem('blog-theme', 'dark');
+          btn.textContent = '☀️';
+        }
+      });
+    })();
+
+    // 文章渲染、搜索与分类/标签筛选
+    (function () {
+      var posts = window.BLOG_POSTS || [];
+      document.getElementById('statPosts').textContent = posts.length;
+
+      // 渲染置顶文章
+      var pinned = posts.find(function (p) { return p.pinned; }) || posts[0];
+      if (pinned) {
+        document.getElementById('featuredSlot').innerHTML =
+          '<article class="featured-post">' +
+            '<div class="pin-label">📌 置顶精选 · ' + pinned.cat + '</div>' +
+            '<h2><a href="post.html?id=' + pinned.id + '">' + pinned.title + '</a></h2>' +
+            '<p>' + pinned.excerpt + '</p>' +
+            '<div class="post-foot">' +
+              '<span style="color:var(--ink-dim);">' + pinned.date + ' · ' + pinned.words + ' · 约 ' + pinned.readTime + '</span>' +
+              '<a href="post.html?id=' + pinned.id + '" style="font-weight:700;">开始阅读全文 →</a>' +
+            '</div>' +
+          '</article>';
+      }
+
+      // 构建侧边栏标签云
+      var tagMap = {};
+      posts.forEach(function (p) {
+        p.tags.forEach(function (t) { tagMap[t] = (tagMap[t] || 0) + 1; });
+      });
+      var tagCloud = document.getElementById('tagCloud');
+      tagCloud.innerHTML = Object.keys(tagMap).map(function (t) {
+        return '<button type="button" data-tag="' + t + '">#' + t + ' (' + tagMap[t] + ')</button>';
+      }).join('');
+
+      var st = { cat: 'all', q: '' };
+      var searchEl = document.getElementById('blogSearch');
+      var catBar = document.getElementById('catBar');
+      var postList = document.getElementById('postList');
+      var emptyHint = document.getElementById('emptyHint');
+
+      function render() {
+        var q = st.q.trim().toLowerCase();
+        var filtered = posts.filter(function (p) {
+          if (st.cat !== 'all' && p.cat !== st.cat) return false;
+          if (q) {
+            var hay = (p.title + ' ' + p.excerpt + ' ' + p.cat + ' ' + p.tags.join(' ')).toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        if (!filtered.length) {
+          postList.innerHTML = '';
+          emptyHint.style.display = 'block';
+          return;
+        }
+        emptyHint.style.display = 'none';
+        postList.innerHTML = filtered.map(function (p) {
+          var tagsHtml = p.tags.map(function (t) { return '<span>#' + t + '</span>'; }).join('');
+          return '<article class="post-item">' +
+            '<div class="post-meta">' +
+              '<span class="cat-pill">' + p.cat + '</span>' +
+              '<span>' + p.date + '</span>' +
+              '<span>· ' + p.words + '</span>' +
+              '<span>· 约 ' + p.readTime + '</span>' +
+            '</div>' +
+            '<h3><a href="post.html?id=' + p.id + '">' + p.title + '</a></h3>' +
+            '<p>' + p.excerpt + '</p>' +
+            '<div class="post-foot">' +
+              '<div class="mini-tags">' + tagsHtml + '</div>' +
+              '<a href="post.html?id=' + p.id + '" style="font-weight:700;">阅读全文 →</a>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+      }
+
+      searchEl.addEventListener('input', function () { st.q = searchEl.value; render(); });
+      catBar.addEventListener('click', function (e) {
+        var b = e.target.closest('.tag-btn');
+        if (!b) return;
+        st.cat = b.getAttribute('data-cat');
+        if (st.cat === 'all') { st.q = ''; searchEl.value = ''; }
+        catBar.querySelectorAll('.tag-btn').forEach(function (x) { x.classList.toggle('active', x === b); });
+        render();
+      });
+      tagCloud.addEventListener('click', function (e) {
+        var b = e.target.closest('button');
+        if (!b) return;
+        st.q = b.getAttribute('data-tag');
+        searchEl.value = st.q;
+        st.cat = 'all';
+        catBar.querySelectorAll('.tag-btn').forEach(function (x) { x.classList.toggle('active', x.getAttribute('data-cat') === 'all'); });
+        render();
+        document.getElementById('articles').scrollIntoView({ behavior: 'smooth' });
+      });
+      document.getElementById('resetSearch').addEventListener('click', function () {
+        st.cat = 'all'; st.q = ''; searchEl.value = '';
+        catBar.querySelectorAll('.tag-btn').forEach(function (x) { x.classList.toggle('active', x.getAttribute('data-cat') === 'all'); });
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
